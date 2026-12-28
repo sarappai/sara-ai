@@ -2,735 +2,837 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071225">
-  <title>SIRA AI — Your Intelligent Assistant</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071225">
+<title>Your Intelligent Assistant</title>
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-    :root {
-      --bg: #071225;
-      --panel: #0d1b33;
-      --panel-light: #122541;
-      --blue: #087cff;
-      --cyan: #00d9ff;
-      --white: #f5f9ff;
-      --muted: #91a4c0;
-      --border: rgba(105, 165, 255, .18);
-      --danger: #ff647c;
-    }
+:root {
+  --bg:#071225;
+  --panel:#0d1b33;
+  --blue:#087cff;
+  --cyan:#00d9ff;
+  --white:#f5f9ff;
+  --muted:#91a4c0;
+  --border:rgba(105,165,255,.18);
+  --danger:#ff647c;
+}
 
-    * { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% 20%, #102c54 0%, transparent 50%),
-        var(--bg);
-      color: var(--white);
-      font-family: Inter, Arial, sans-serif;
-    }
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%,#102c54 0%,transparent 50%),
+    var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  font-size:13px;
+}
 
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
 
-    .hidden { display: none !important; }
+.screen {
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px 18px;
+}
 
-    .screen {
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px;
-    }
+.welcome {
+  text-align:center;
+  width:min(100%,460px);
+}
 
-    .welcome {
-      text-align: center;
-      width: min(100%, 520px);
-    }
+.brand {
+  font-size:25px;
+  font-weight:600;
+  letter-spacing:-.8px;
+  margin:0;
+}
 
-    .brand {
-      font-size: clamp(38px, 9vw, 65px);
-      font-weight: 800;
-      letter-spacing: -3px;
-      margin: 0;
-    }
+.tagline {
+  color:#a9c2e8;
+  letter-spacing:2px;
+  font-size:10px;
+  margin-top:8px;
+  text-transform:uppercase;
+}
 
-    .brand span {
-      background: linear-gradient(90deg, #1685ff, #00e1ff);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
+.finger-area {
+  position:relative;
+  width:250px;
+  height:250px;
+  margin:35px auto 25px;
+  display:grid;
+  place-items:center;
+}
 
-    .tagline {
-      color: #a9c2e8;
-      letter-spacing: 3px;
-      font-size: 12px;
-      margin-top: 8px;
-      text-transform: uppercase;
-    }
+.finger-ring {
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(0,217,255,.45);
+  border-radius:50%;
+  box-shadow:0 0 35px rgba(0,140,255,.2),
+             inset 0 0 35px rgba(0,140,255,.12);
+  animation:breathe 2.5s infinite ease-in-out;
+}
 
-    .finger-area {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      margin: 45px auto 28px;
-      display: grid;
-      place-items: center;
-    }
+.finger-ring:before,
+.finger-ring:after {
+  content:"";
+  position:absolute;
+  border:1px dashed rgba(0,217,255,.5);
+  border-radius:50%;
+  inset:-12px;
+  animation:rotate 14s linear infinite;
+}
 
-    .finger-ring {
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(0, 217, 255, .45);
-      border-radius: 50%;
-      box-shadow: 0 0 35px rgba(0, 140, 255, .2),
-                  inset 0 0 35px rgba(0, 140, 255, .12);
-      animation: breathe 2.5s infinite ease-in-out;
-    }
+.finger-ring:after {
+  inset:24px;
+  animation-direction:reverse;
+  animation-duration:9s;
+}
 
-    .finger-ring::before,
-    .finger-ring::after {
-      content: "";
-      position: absolute;
-      border: 1px dashed rgba(0, 217, 255, .5);
-      border-radius: 50%;
-      inset: -12px;
-      animation: rotate 14s linear infinite;
-    }
+.finger-button {
+  position:relative;
+  z-index:2;
+  width:155px;
+  height:155px;
+  border-radius:50%;
+  border:1px solid rgba(0,217,255,.7);
+  background:radial-gradient(circle,#164c81,#091a34 70%);
+  color:var(--cyan);
+  display:grid;
+  place-items:center;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  box-shadow:0 0 35px rgba(0,170,255,.35);
+  transition:.2s;
+}
 
-    .finger-ring::after {
-      inset: 24px;
-      animation-direction: reverse;
-      animation-duration: 9s;
-    }
+.finger-button:active {
+  transform:scale(.97);
+  box-shadow:0 0 65px rgba(0,217,255,.65);
+}
 
-    .finger-button {
-      position: relative;
-      z-index: 2;
-      width: 155px;
-      height: 155px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 217, 255, .7);
-      background: radial-gradient(circle, #164c81, #091a34 70%);
-      color: var(--cyan);
-      display: grid;
-      place-items: center;
-      touch-action: none;
-      user-select: none;
-      box-shadow: 0 0 35px rgba(0, 170, 255, .35);
-      transition: .2s;
-    }
+.finger-button svg {
+  width:76px;
+  height:76px;
+}
 
-    .finger-button:active {
-      transform: scale(.96);
-      box-shadow: 0 0 65px rgba(0, 217, 255, .65);
-    }
+.progress {
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  background:conic-gradient(
+    var(--cyan) var(--progress,0%),
+    transparent 0
+  );
+  mask:radial-gradient(transparent 69%,#000 71%);
+  -webkit-mask:radial-gradient(transparent 69%,#000 71%);
+  pointer-events:none;
+}
 
-    .finger-button svg { width: 78px; height: 78px; }
+.welcome h2 {
+  font-size:21px;
+  font-weight:600;
+  margin:12px 0;
+}
 
-    .progress {
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      background: conic-gradient(var(--cyan) var(--progress, 0%), transparent 0);
-      mask: radial-gradient(transparent 69%, #000 71%);
-      -webkit-mask: radial-gradient(transparent 69%, #000 71%);
-      pointer-events: none;
-    }
+.welcome p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:13px;
+}
 
-    .welcome h2 {
-      font-size: 30px;
-      margin: 12px 0;
-    }
+#fingerHint {
+  color:var(--cyan);
+  font-size:11px;
+  margin-top:15px;
+}
 
-    .welcome p {
-      color: var(--muted);
-      line-height: 1.7;
-    }
+.auth-card {
+  width:min(100%,410px);
+  padding:30px 24px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:rgba(13,27,51,.94);
+  box-shadow:0 25px 80px rgba(0,0,0,.3);
+}
 
-    .primary {
-      border: 0;
-      color: white;
-      font-weight: 700;
-      padding: 15px 24px;
-      border-radius: 13px;
-      background: linear-gradient(100deg, #087cff, #00bfe9);
-      box-shadow: 0 8px 30px rgba(0, 135, 255, .25);
-      transition: .2s;
-    }
+.auth-card h2 {
+  margin:0 0 8px;
+  font-size:20px;
+  font-weight:600;
+}
 
-    .primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .primary:disabled { opacity: .5; cursor: not-allowed; }
+.auth-card>p {
+  color:var(--muted);
+  margin-bottom:24px;
+  line-height:1.6;
+  font-size:12px;
+}
 
-    .welcome .primary { width: min(100%, 280px); margin-top: 18px; }
+.field { margin-bottom:16px; }
 
-    .auth-card {
-      width: min(100%, 430px);
-      padding: 32px 25px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: rgba(13, 27, 51, .92);
-      box-shadow: 0 25px 80px rgba(0, 0, 0, .3);
-    }
+.field label {
+  display:block;
+  color:#b8c8df;
+  font-size:12px;
+  margin-bottom:8px;
+}
 
-    .auth-card h2 { margin: 0 0 8px; font-size: 27px; }
-    .auth-card > p { color: var(--muted); margin-bottom: 25px; }
+.field input {
+  width:100%;
+  color:white;
+  background:#07162b;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+  font-size:13px;
+}
 
-    .field { margin-bottom: 17px; }
+.field input:focus { border-color:var(--cyan); }
 
-    .field label {
-      display: block;
-      color: #b8c8df;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
+.primary {
+  border:0;
+  color:white;
+  font-weight:600;
+  font-size:13px;
+  padding:13px 20px;
+  border-radius:9px;
+  background:linear-gradient(100deg,#087cff,#00bfe9);
+  transition:.2s;
+}
 
-    .field input {
-      width: 100%;
-      color: white;
-      background: #07162b;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      outline: none;
-    }
+.primary:hover { filter:brightness(1.1); }
+.primary:disabled { opacity:.5; cursor:not-allowed; }
 
-    .field input:focus { border-color: var(--cyan); }
+.auth-card .primary { width:100%; margin-top:7px; }
 
-    .auth-card .primary { width: 100%; margin-top: 7px; }
+.switch {
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px;
+}
 
-    .switch {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 22px;
-    }
+.switch button {
+  background:none;
+  border:0;
+  color:var(--cyan);
+  font-weight:600;
+}
 
-    .switch button {
-      background: none;
-      border: 0;
-      color: var(--cyan);
-      font-weight: 700;
-    }
+.message {
+  font-size:12px;
+  min-height:18px;
+  margin-top:12px;
+  color:var(--danger);
+  line-height:1.5;
+}
 
-    .message {
-      font-size: 13px;
-      min-height: 20px;
-      margin-top: 12px;
-      color: var(--danger);
-    }
+.dashboard {
+  width:min(100%,1100px);
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+}
 
-    .dashboard {
-      width: min(100%, 1150px);
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-    }
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 20px;
+  border-bottom:1px solid var(--border);
+}
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0 22px;
-      border-bottom: 1px solid var(--border);
-    }
+.topbar .brand { font-size:22px; }
 
-    .topbar .brand { font-size: 29px; letter-spacing: -1px; }
+.logout {
+  color:#c3d5ed;
+  background:#132642;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px 14px;
+  font-size:12px;
+}
 
-    .logout {
-      color: #c3d5ed;
-      background: #132642;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 15px;
-    }
+.dashboard-content {
+  flex:1;
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:20px;
+  padding-top:22px;
+}
 
-    .dashboard-content {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 22px;
-      padding-top: 24px;
-    }
+.sidebar,.chat-panel {
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:rgba(13,27,51,.8);
+}
 
-    .sidebar, .chat-panel {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(13, 27, 51, .8);
-    }
+.sidebar { padding:18px; }
 
-    .sidebar { padding: 20px; }
+.sidebar h3 {
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
 
-    .sidebar h3 {
-      font-size: 13px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+.side-item {
+  padding:12px 10px;
+  border-radius:8px;
+  color:#d8e7fa;
+  font-size:12px;
+  margin:5px 0;
+}
 
-    .side-item {
-      padding: 13px 10px;
-      border-radius: 10px;
-      color: #d8e7fa;
-      font-size: 14px;
-      margin: 6px 0;
-    }
+.side-item.active {
+  background:#15365e;
+  color:var(--cyan);
+}
 
-    .side-item.active { background: #15365e; color: var(--cyan); }
+.chat-panel {
+  display:flex;
+  flex-direction:column;
+  min-height:550px;
+  padding:22px;
+}
 
-    .chat-panel {
-      display: flex;
-      flex-direction: column;
-      min-height: 570px;
-      padding: 25px;
-    }
+.chat-heading h2 {
+  margin:0 0 7px;
+  font-size:19px;
+  font-weight:600;
+}
 
-    .chat-heading h2 { margin: 0 0 7px; }
-    .chat-heading p { color: var(--muted); margin-top: 0; }
+.chat-heading p {
+  color:var(--muted);
+  margin-top:0;
+  font-size:12px;
+}
 
-    .chat-messages {
-      flex: 1;
-      padding: 25px 0;
-    }
+.chat-messages {
+  flex:1;
+  padding:22px 0;
+  overflow-y:auto;
+}
 
-    .bubble {
-      max-width: 85%;
-      padding: 15px 17px;
-      border-radius: 15px;
-      line-height: 1.6;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
+.bubble {
+  max-width:85%;
+  padding:13px 15px;
+  border-radius:12px;
+  line-height:1.6;
+  margin-bottom:11px;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
 
-    .bubble.ai { background: #132b4b; }
-    .bubble.user {
-      background: #075cb5;
-      margin-left: auto;
-    }
+.bubble.ai { background:#132b4b; }
 
-    .chat-input {
-      display: flex;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-    }
+.bubble.user {
+  background:#075cb5;
+  margin-left:auto;
+}
 
-    .chat-input input {
-      min-width: 0;
-      flex: 1;
-      padding: 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: #07162b;
-      color: white;
-      outline: none;
-    }
+.chat-input {
+  display:flex;
+  gap:9px;
+  border-top:1px solid var(--border);
+  padding-top:16px;
+}
 
-    .chat-input button { padding: 0 20px; }
+.chat-input input {
+  min-width:0;
+  flex:1;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#07162b;
+  color:white;
+  outline:none;
+  font-size:12px;
+}
 
-    .footer-note {
-      color: #607795;
-      font-size: 11px;
-      text-align: center;
-      margin-top: 24px;
-    }
+.chat-input button { padding:0 18px; }
 
-    @keyframes breathe {
-      0%, 100% { transform: scale(1); opacity: .65; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
+.footer-note {
+  color:#607795;
+  font-size:10px;
+  text-align:center;
+  margin-top:22px;
+}
 
-    @keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes breathe {
+  0%,100% { transform:scale(1);opacity:.65; }
+  50% { transform:scale(1.06);opacity:1; }
+}
 
-    @media (max-width: 700px) {
-      .dashboard-content { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .chat-panel { min-height: 65vh; padding: 18px; }
-      .finger-area { margin-top: 30px; }
-    }
-  </style>
+@keyframes rotate {
+  to { transform:rotate(360deg); }
+}
+
+@media(max-width:700px) {
+  .dashboard-content { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .chat-panel { min-height:65vh;padding:17px; }
+  .finger-area { margin-top:28px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- WELCOME SCREEN -->
-  <section id="welcomeScreen" class="screen">
-    <div class="welcome">
-      <h1 class="brand"><span>S</span>IRA <span>AI</span></h1>
-      <div class="tagline">Your Intelligent Assistant</div>
+<!-- WELCOME SCREEN -->
+<section id="welcomeScreen" class="screen">
+  <div class="welcome">
 
-      <div class="finger-area">
-        <div class="finger-ring"></div>
+    <h1 class="brand">Your Intelligent Assistant</h1>
+    <div class="tagline">A smarter way to get things done</div>
 
-        <button class="finger-button" id="fingerButton"
-                aria-label="Touch and hold the fingerprint">
-          <div class="progress" id="progress"></div>
-          <svg viewBox="0 0 100 100" fill="none"
-               stroke="currentColor" stroke-width="3"
-               stroke-linecap="round">
-            <path d="M50 12 C27 12 17 28 17 47"/>
-            <path d="M50 23 C34 23 27 34 27 49"/>
-            <path d="M50 34 C40 34 37 42 37 52"/>
-            <path d="M50 12 C73 12 83 28 83 47"/>
-            <path d="M50 23 C66 23 73 34 73 49"/>
-            <path d="M50 34 C60 34 63 42 63 52"/>
-            <path d="M17 51 C17 73 29 86 42 91"/>
-            <path d="M27 53 C27 69 35 79 46 83"/>
-            <path d="M37 57 C37 68 42 73 50 76"/>
-            <path d="M83 51 C83 73 71 86 58 91"/>
-            <path d="M73 53 C73 69 65 79 54 83"/>
-            <path d="M63 57 C63 68 58 73 50 76"/>
-          </svg>
-        </button>
-      </div>
+    <div class="finger-area">
+      <div class="finger-ring"></div>
 
-      <h2>Welcome to SIRA AI</h2>
-      <p>Touch and hold the fingerprint to begin your intelligent experience.</p>
-      <p id="fingerHint">Press and hold to activate</p>
-      <button class="primary" id="getStarted">Get Started</button>
+      <button
+        class="finger-button"
+        id="fingerButton"
+        type="button"
+        aria-label="Touch and hold the fingerprint">
 
-      <div class="footer-note">
-        Fast Response &nbsp; · &nbsp; Secure & Private &nbsp; · &nbsp; Always Here
-      </div>
+        <div class="progress" id="progress"></div>
+
+        <svg viewBox="0 0 100 100"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="3"
+             stroke-linecap="round">
+
+          <path d="M50 12 C27 12 17 28 17 47"/>
+          <path d="M50 23 C34 23 27 34 27 49"/>
+          <path d="M50 34 C40 34 37 42 37 52"/>
+          <path d="M50 12 C73 12 83 28 83 47"/>
+          <path d="M50 23 C66 23 73 34 73 49"/>
+          <path d="M50 34 C60 34 63 42 63 52"/>
+          <path d="M17 51 C17 73 29 86 42 91"/>
+          <path d="M27 53 C27 69 35 79 46 83"/>
+          <path d="M37 57 C37 68 42 73 50 76"/>
+          <path d="M83 51 C83 73 71 86 58 91"/>
+          <path d="M73 53 C73 69 65 79 54 83"/>
+          <path d="M63 57 C63 68 58 73 50 76"/>
+        </svg>
+      </button>
     </div>
-  </section>
 
-  <!-- AUTHENTICATION SCREEN -->
-  <section id="authScreen" class="screen hidden">
-    <div class="auth-card">
-      <h2 id="authTitle">Create your account</h2>
-      <p id="authSubtitle">Join SIRA AI and get started.</p>
+    <h2>Welcome</h2>
+    <p>Touch and hold the fingerprint to enter your workspace.</p>
+    <p id="fingerHint">Press and hold to activate</p>
 
-      <form id="authForm">
-        <div class="field" id="nameField">
-          <label for="fullName">Full name</label>
-          <input id="fullName" type="text" autocomplete="name"
-                 placeholder="Enter your full name">
+    <div class="footer-note">
+      Secure &nbsp; · &nbsp; Intelligent &nbsp; · &nbsp; Always Available
+    </div>
+  </div>
+</section>
+
+
+<!-- AUTHENTICATION SCREEN -->
+<section id="authScreen" class="screen hidden">
+  <div class="auth-card">
+
+    <h2 id="authTitle">Create your account</h2>
+    <p id="authSubtitle">Create an account to access your workspace.</p>
+
+    <form id="authForm">
+
+      <div class="field" id="nameField">
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          autocomplete="name"
+          placeholder="Enter your full name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+          placeholder="At least 8 characters">
+      </div>
+
+      <button class="primary" id="authSubmit" type="submit">
+        Create Account
+      </button>
+
+      <div class="message" id="authMessage" role="status"></div>
+    </form>
+
+    <div class="switch">
+      <span id="switchText">Already have an account?</span>
+      <button id="switchMode" type="button">Log in</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- DASHBOARD -->
+<section id="dashboardScreen" class="screen hidden">
+  <div class="dashboard">
+
+    <header class="topbar">
+      <h1 class="brand">Your Workspace</h1>
+      <button class="logout" id="logoutButton">Log out</button>
+    </header>
+
+    <div class="dashboard-content">
+
+      <aside class="sidebar">
+        <h3>Workspace</h3>
+        <div class="side-item active">AI Assistant</div>
+        <div class="side-item">Recent activity</div>
+        <div class="side-item">My files</div>
+        <div class="side-item">Settings</div>
+      </aside>
+
+      <main class="chat-panel">
+
+        <div class="chat-heading">
+          <h2 id="welcomeUser">Hello, welcome back.</h2>
+          <p>Your intelligent workspace is ready.</p>
         </div>
 
-        <div class="field">
-          <label for="email">Email address</label>
-          <input id="email" type="email" required
-                 autocomplete="email" placeholder="you@example.com">
+        <div class="chat-messages" id="chatMessages">
+          <div class="bubble ai">
+            Hello! How can I help you today?
+          </div>
         </div>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <input id="password" type="password" required
-                 minlength="8" autocomplete="new-password"
-                 placeholder="At least 8 characters">
+        <form class="chat-input" id="chatForm">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Ask anything..."
+            autocomplete="off">
+
+          <button class="primary" type="submit">Send</button>
+        </form>
+
+        <div class="footer-note">
+          Your Intelligent Assistant
         </div>
 
-        <button class="primary" id="authSubmit" type="submit">
-          Create Account
-        </button>
-
-        <div class="message" id="authMessage" role="status"></div>
-      </form>
-
-      <div class="switch">
-        <span id="switchText">Already have an account?</span>
-        <button id="switchMode" type="button">Log in</button>
-      </div>
+      </main>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- DASHBOARD -->
-  <section id="dashboardScreen" class="screen hidden">
-    <div class="dashboard">
-      <header class="topbar">
-        <h1 class="brand"><span>S</span>IRA <span>AI</span></h1>
-        <button class="logout" id="logoutButton">Log out</button>
-      </header>
 
-      <div class="dashboard-content">
-        <aside class="sidebar">
-          <h3>Workspace</h3>
-          <div class="side-item active">✦ AI Assistant</div>
-          <div class="side-item">◷ Recent activity</div>
-          <div class="side-item">▣ My files</div>
-          <div class="side-item">⚙ Settings</div>
-        </aside>
+<script>
+const API_BASE = 'https://sira-ai-backend.siraapp.workers.dev';
 
-        <main class="chat-panel">
-          <div class="chat-heading">
-            <h2 id="welcomeUser">Hello, welcome back.</h2>
-            <p>Your intelligent workspace is ready.</p>
-          </div>
+const screens = {
+  welcome: document.getElementById('welcomeScreen'),
+  auth: document.getElementById('authScreen'),
+  dashboard: document.getElementById('dashboardScreen')
+};
 
-          <div class="chat-messages" id="chatMessages">
-            <div class="bubble ai">
-              Hello! I am SIRA AI. How can I help you today?
-            </div>
-          </div>
+let authMode = 'register';
+let holdStart = 0;
+let progressFrame = null;
+let holding = false;
+let activated = false;
 
-          <form class="chat-input" id="chatForm">
-            <input id="chatInput" type="text"
-                   placeholder="Ask SIRA AI anything..."
-                   autocomplete="off">
-            <button class="primary" type="submit">Send</button>
-          </form>
-          <div class="footer-note">
-            SIRA AI · Your Intelligent Assistant
-          </div>
-        </main>
-      </div>
-    </div>
-  </section>
+function showScreen(name) {
+  Object.values(screens).forEach(screen => {
+    screen.classList.add('hidden');
+  });
 
-  <script>
-    const API_BASE = 'https://sira-ai-backend.siraapp.workers.dev';
+  screens[name].classList.remove('hidden');
+}
 
-    const screens = {
-      welcome: document.getElementById('welcomeScreen'),
-      auth: document.getElementById('authScreen'),
-      dashboard: document.getElementById('dashboardScreen')
-    };
-
-    let authMode = 'register';
-    let holdTimer = null;
-    let holdStart = 0;
-    let progressFrame = null;
-
-    function showScreen(name) {
-      Object.values(screens).forEach(screen =>
-        screen.classList.add('hidden')
-      );
-      screens[name].classList.remove('hidden');
+async function api(path, options = {}) {
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
     }
+  });
 
-    async function api(path, options = {}) {
-      const response = await fetch(API_BASE + path, {
-        ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        }
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(
+      data.error || data.message || 'Request failed.'
+    );
+  }
+
+  return data;
+}
+
+function openAuth(mode = 'register') {
+  setAuthMode(mode);
+  showScreen('auth');
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  const isRegister = mode === 'register';
+
+  document.getElementById('authTitle').textContent =
+    isRegister ? 'Create your account' : 'Welcome back';
+
+  document.getElementById('authSubtitle').textContent =
+    isRegister
+      ? 'Create an account to access your workspace.'
+      : 'Log in to continue to your workspace.';
+
+  document.getElementById('nameField').classList.toggle(
+    'hidden',
+    !isRegister
+  );
+
+  document.getElementById('fullName').required = isRegister;
+
+  document.getElementById('authSubmit').textContent =
+    isRegister ? 'Create Account' : 'Log In';
+
+  document.getElementById('switchText').textContent =
+    isRegister
+      ? 'Already have an account?'
+      : 'New here?';
+
+  document.getElementById('switchMode').textContent =
+    isRegister ? 'Log in' : 'Create account';
+
+  document.getElementById('password').autocomplete =
+    isRegister ? 'new-password' : 'current-password';
+
+  document.getElementById('authMessage').textContent = '';
+}
+
+document.getElementById('switchMode').addEventListener('click', () => {
+  setAuthMode(authMode === 'register' ? 'login' : 'register');
+});
+
+
+/* FINGERPRINT HOLD INTERACTION */
+
+const finger = document.getElementById('fingerButton');
+const progress = document.getElementById('progress');
+const hint = document.getElementById('fingerHint');
+
+function stopHold(reset = true) {
+  holding = false;
+
+  if (progressFrame) {
+    cancelAnimationFrame(progressFrame);
+    progressFrame = null;
+  }
+
+  if (reset && !activated) {
+    progress.style.setProperty('--progress', '0%');
+    hint.textContent = 'Press and hold to activate';
+  }
+}
+
+function updateHold() {
+  if (!holding || activated) return;
+
+  const elapsed = Date.now() - holdStart;
+  const amount = Math.min(100, (elapsed / 1800) * 100);
+
+  progress.style.setProperty('--progress', amount + '%');
+
+  if (amount >= 100) {
+    activated = true;
+    stopHold(false);
+    hint.textContent = 'Access activated';
+    openAuth('register');
+    return;
+  }
+
+  progressFrame = requestAnimationFrame(updateHold);
+}
+
+finger.addEventListener('pointerdown', event => {
+  if (activated || holding) return;
+
+  event.preventDefault();
+
+  holding = true;
+  holdStart = Date.now();
+
+  try {
+    finger.setPointerCapture(event.pointerId);
+  } catch {}
+
+  hint.textContent = 'Keep holding...';
+  progressFrame = requestAnimationFrame(updateHold);
+});
+
+finger.addEventListener('pointerup', () => stopHold());
+finger.addEventListener('pointercancel', () => stopHold());
+finger.addEventListener('lostpointercapture', () => stopHold());
+
+
+/* REGISTER AND LOGIN */
+
+document.getElementById('authForm').addEventListener(
+  'submit',
+  async event => {
+    event.preventDefault();
+
+    const submit = document.getElementById('authSubmit');
+    const message = document.getElementById('authMessage');
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const name = document.getElementById('fullName').value.trim();
+
+    submit.disabled = true;
+    message.textContent = 'Please wait...';
+
+    try {
+      const path = authMode === 'register'
+        ? '/api/register'
+        : '/api/login';
+
+      const body = authMode === 'register'
+        ? { name, email, password }
+        : { email, password };
+
+      const result = await api(path, {
+        method: 'POST',
+        body: JSON.stringify(body)
       });
 
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data.error || data.message || 'Request failed.');
+      if (!result.token) {
+        throw new Error('Login token was not returned by the server.');
       }
 
-      return data;
+      localStorage.setItem('sira_token', result.token);
+
+      await loadDashboard(result.user);
+
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      submit.disabled = false;
     }
+  }
+);
 
-    function openAuth(mode = 'register') {
-      setAuthMode(mode);
-      showScreen('auth');
-    }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isRegister = mode === 'register';
+/* DASHBOARD SESSION */
 
-      document.getElementById('authTitle').textContent =
-        isRegister ? 'Create your account' : 'Welcome back';
+async function loadDashboard(user) {
+  const token = localStorage.getItem('sira_token');
 
-      document.getElementById('authSubtitle').textContent =
-        isRegister
-          ? 'Create an account to access your SIRA AI workspace.'
-          : 'Log in to continue to your workspace.';
+  let currentUser = user;
 
-      document.getElementById('nameField').classList.toggle(
-        'hidden', !isRegister
-      );
-
-      document.getElementById('fullName').required = isRegister;
-
-      document.getElementById('authSubmit').textContent =
-        isRegister ? 'Create Account' : 'Log In';
-
-      document.getElementById('switchText').textContent =
-        isRegister ? 'Already have an account?' : 'New to SIRA AI?';
-
-      document.getElementById('switchMode').textContent =
-        isRegister ? 'Log in' : 'Create account';
-
-      document.getElementById('password').autocomplete =
-        isRegister ? 'new-password' : 'current-password';
-
-      document.getElementById('authMessage').textContent = '';
-    }
-
-    document.getElementById('switchMode').addEventListener('click', () => {
-      setAuthMode(authMode === 'register' ? 'login' : 'register');
+  if (!currentUser) {
+    const result = await api('/api/me', {
+      headers: {
+        Authorization: 'Bearer ' + token
+      }
     });
 
-    document.getElementById('getStarted').addEventListener('click', () => {
-      openAuth('register');
-    });
+    currentUser = result.user || result;
+  }
 
-    // Fingerprint is a visual interaction, not real biometric authentication.
-    const finger = document.getElementById('fingerButton');
-    const progress = document.getElementById('progress');
-    const hint = document.getElementById('fingerHint');
+  const displayName = currentUser?.name || 'there';
 
-    function startHold(event) {
-      event.preventDefault();
-      if (holdTimer) return;
+  document.getElementById('welcomeUser').textContent =
+    'Hello, ' + displayName + '.';
 
-      holdStart = Date.now();
-      hint.textContent = 'Keep holding...';
+  showScreen('dashboard');
+}
 
-      function updateProgress() {
-        const amount = Math.min(
-          100, ((Date.now() - holdStart) / 1800) * 100
-        );
+document.getElementById('logoutButton').addEventListener('click', () => {
+  localStorage.removeItem('sira_token');
+  document.getElementById('authForm').reset();
+  activated = false;
+  progress.style.setProperty('--progress', '0%');
+  showScreen('welcome');
+});
 
-        progress.style.setProperty('--progress', amount + '%');
 
-        if (amount >= 100) {
-          stopAnimation();
-          hint.textContent = 'Welcome to SIRA AI';
-          openAuth('register');
-          return;
-        }
+/* CHAT INTERFACE PLACEHOLDER */
 
-        progressFrame = requestAnimationFrame(updateProgress);
-      }
+document.getElementById('chatForm').addEventListener(
+  'submit',
+  event => {
+    event.preventDefault();
 
-      progressFrame = requestAnimationFrame(updateProgress);
-      holdTimer = true;
-    }
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
 
-    function stopAnimation() {
-      if (progressFrame) cancelAnimationFrame(progressFrame);
-      progressFrame = null;
-      holdTimer = null;
-    }
+    if (!text) return;
 
-    function cancelHold() {
-      if (!holdTimer) return;
-      stopAnimation();
-      progress.style.setProperty('--progress', '0%');
-      hint.textContent = 'Press and hold to activate';
-    }
+    const messages = document.getElementById('chatMessages');
 
-    finger.addEventListener('pointerdown', startHold);
-    finger.addEventListener('pointerup', cancelHold);
-    finger.addEventListener('pointerleave', cancelHold);
-    finger.addEventListener('pointercancel', cancelHold);
+    const userBubble = document.createElement('div');
+    userBubble.className = 'bubble user';
+    userBubble.textContent = text;
+    messages.appendChild(userBubble);
 
-    // Register or log in
-    document.getElementById('authForm').addEventListener(
-      'submit', async event => {
-        event.preventDefault();
+    const aiBubble = document.createElement('div');
+    aiBubble.className = 'bubble ai';
+    aiBubble.textContent =
+      'Your message has been received. The AI response service still needs to be connected.';
 
-        const submit = document.getElementById('authSubmit');
-        const message = document.getElementById('authMessage');
+    messages.appendChild(aiBubble);
 
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const name = document.getElementById('fullName').value.trim();
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+  }
+);
 
-        submit.disabled = true;
-        message.textContent = 'Please wait...';
 
-        try {
-          const path = authMode === 'register'
-            ? '/api/register'
-            : '/api/login';
+/* RESTORE EXISTING SESSION */
 
-          const body = authMode === 'register'
-            ? { name, email, password }
-            : { email, password };
+async function restoreSession() {
+  const token = localStorage.getItem('sira_token');
 
-          const result = await api(path, {
-            method: 'POST',
-            body: JSON.stringify(body)
-          });
+  if (!token) return;
 
-          if (!result.token) {
-            throw new Error('The server did not return a login token.');
-          }
+  try {
+    await loadDashboard();
+  } catch {
+    localStorage.removeItem('sira_token');
+  }
+}
 
-          localStorage.setItem('sira_token', result.token);
+restoreSession();
+</script>
 
-          await loadDashboard(result.user);
-        } catch (error) {
-          message.textContent = error.message;
-        } finally {
-          submit.disabled = false;
-        }
-      }
-    );
-
-    async function loadDashboard(user) {
-      const token = localStorage.getItem('sira_token');
-
-      let currentUser = user;
-
-      if (!currentUser) {
-        const result = await api('/api/me', {
-          headers: { Authorization: 'Bearer ' + token }
-        });
-        currentUser = result.user || result;
-      }
-
-      const displayName = currentUser?.name || 'there';
-
-      document.getElementById('welcomeUser').textContent =
-        'Hello, ' + displayName + '.';
-
-      showScreen('dashboard');
-    }
-
-    document.getElementById('logoutButton').addEventListener('click', () => {
-      localStorage.removeItem('sira_token');
-      document.getElementById('authForm').reset();
-      showScreen('welcome');
-    });
-
-    // Chat interface placeholder: connect this to an AI endpoint to enable replies.
-    document.getElementById('chatForm').addEventListener(
-      'submit', event => {
-        event.preventDefault();
-
-        const input = document.getElementById('chatInput');
-        const text = input.value.trim();
-
-        if (!text) return;
-
-        const messages = document.getElementById('chatMessages');
-
-        const bubble = document.createElement('div');
-        bubble.className = 'bubble user';
-        bubble.textContent = text;
-        messages.appendChild(bubble);
-
-        const reply = document.createElement('div');
-        reply.className = 'bubble ai';
-        reply.textContent =
-          'Your message has been received. The SIRA AI response service still needs to be connected.';
-        messages.appendChild(reply);
-
-        input.value = '';
-        messages.scrollTop = messages.scrollHeight;
-      }
-    );
-
-    // Restore an existing session
-    async function restoreSession() {
-      const token = localStorage.getItem('sira_token');
-
-      if (!token) return;
-
-      try {
-        await loadDashboard();
-      } catch {
-        localStorage.removeItem('sira_token');
-      }
-    }
-
-    restoreSession();
-  </script>
 </body>
 </html>
